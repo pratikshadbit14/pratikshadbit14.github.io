@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pratiksha Joshi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --cream:#FAF8F5;
+    --rose:#D4847A;
+    --sage:#8BA888;
+    --charcoal:#2C2C2C;
+    --lavender:#B8A9C9;
+    --muted:#6B6B6B;
+    --card:#F3F0EC;
+    --border:#E5E0D8;
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream);color:var(--charcoal);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(250,248,245,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:var(--charcoal);text-decoration:none;}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:0.85rem;font-weight:500;letter-spacing:0.04em;transition:color 0.2s;}
+  .nav-links a:hover{color:var(--rose);}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 3rem 4rem;max-width:900px;margin:0 auto;}
+  .hero-eyebrow{font-size:0.8rem;font-weight:600;letter-spacing:0.15em;color:var(--sage);text-transform:uppercase;margin-bottom:1.5rem;}
+  .hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,4.5rem);font-weight:700;line-height:1.15;color:var(--charcoal);margin-bottom:1rem;}
+  .hero-title .typewriter{color:var(--rose);border-right:2px solid var(--rose);padding-right:4px;animation:blink 0.8s step-end infinite;}
+  @keyframes blink{50%{border-color:transparent;}}
+  .hero-sub{font-size:1.05rem;color:var(--muted);max-width:520px;margin-bottom:2.5rem;font-weight:300;line-height:1.75;}
+  .hero-chips{display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:3rem;}
+  .chip{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:0.35rem 0.9rem;font-size:0.78rem;font-weight:500;color:var(--muted);}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn-primary{background:var(--charcoal);color:var(--cream);padding:0.75rem 1.75rem;border-radius:999px;text-decoration:none;font-size:0.85rem;font-weight:600;transition:background 0.2s,transform 0.2s;}
+  .btn-primary:hover{background:var(--rose);transform:translateY(-1px);}
+  .btn-secondary{border:1.5px solid var(--charcoal);color:var(--charcoal);padding:0.75rem 1.75rem;border-radius:999px;text-decoration:none;font-size:0.85rem;font-weight:600;transition:all 0.2s;}
+  .btn-secondary:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px);}
+
+  .divider{max-width:900px;margin:0 auto;padding:0 3rem;}
+  .divider svg{width:100%;height:20px;opacity:0.3;}
+
+  section{max-width:900px;margin:0 auto;padding:5rem 3rem;}
+  .section-label{font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--lavender);margin-bottom:0.75rem;}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;margin-bottom:3rem;color:var(--charcoal);}
+
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+  .about-text p{font-size:0.97rem;color:var(--muted);line-height:1.85;margin-bottom:1.2rem;}
+  .about-text p strong{color:var(--charcoal);}
+  .about-stats{display:flex;flex-direction:column;gap:1.2rem;}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;transition:transform 0.2s;}
+  .stat-card:hover{transform:translateY(-3px);}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--rose);line-height:1;}
+  .stat-label{font-size:0.8rem;color:var(--muted);margin-top:0.3rem;}
+
+  .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.75rem;transition:transform 0.25s,box-shadow 0.25s;cursor:default;}
+  .project-card:hover{transform:translateY(-5px);box-shadow:0 12px 32px rgba(0,0,0,0.08);}
+  .project-badge{display:inline-block;background:var(--sage);color:#fff;font-size:0.68rem;font-weight:700;letter-spacing:0.08em;padding:0.25rem 0.7rem;border-radius:999px;margin-bottom:1rem;text-transform:uppercase;}
+  .project-badge.ai{background:var(--lavender);}
+  .project-badge.full{background:var(--rose);}
+  .project-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;margin-bottom:0.6rem;color:var(--charcoal);}
+  .project-desc{font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem;}
+  .project-tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+  .tag{background:#fff;border:1px solid var(--border);border-radius:6px;padding:0.2rem 0.55rem;font-size:0.72rem;color:var(--muted);font-weight:500;}
+  .project-link{display:inline-flex;align-items:center;gap:0.4rem;margin-top:1rem;font-size:0.8rem;font-weight:600;color:var(--rose);text-decoration:none;transition:gap 0.2s;}
+  .project-link:hover{gap:0.7rem;}
+  .project-card.wide{grid-column:span 2;}
+
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+  .skill-group{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;}
+  .skill-group-title{font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--charcoal);margin-bottom:1rem;}
+  .skill-pills{display:flex;flex-wrap:wrap;gap:0.5rem;}
+  .skill-pill{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:0.3rem 0.7rem;font-size:0.78rem;color:var(--muted);font-weight:500;transition:all 0.2s;}
+  .skill-pill:hover{background:var(--rose);color:#fff;border-color:var(--rose);}
+
+  .contact-box{background:var(--charcoal);border-radius:24px;padding:3.5rem;text-align:center;color:var(--cream);}
+  .contact-box .section-label{color:var(--lavender);}
+  .contact-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin-bottom:1rem;}
+  .contact-sub{font-size:0.95rem;color:#aaa;max-width:420px;margin:0 auto 2.5rem;line-height:1.7;}
+  .contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+  .contact-link{display:inline-flex;align-items:center;gap:0.5rem;padding:0.7rem 1.4rem;border-radius:999px;font-size:0.85rem;font-weight:600;text-decoration:none;transition:all 0.2s;}
+  .contact-link.email{background:var(--rose);color:#fff;}
+  .contact-link.email:hover{background:#c0716a;}
+  .contact-link.ghost{border:1.5px solid #555;color:#ccc;}
+  .contact-link.ghost:hover{border-color:var(--lavender);color:var(--lavender);}
+
+  footer{text-align:center;padding:2rem;font-size:0.78rem;color:#bbb;border-top:1px solid var(--border);}
+
+  @media(max-width:680px){
+    nav{padding:1rem 1.5rem;}
+    .nav-links{gap:1rem;}
+    .hero,.divider,section{padding-left:1.5rem;padding-right:1.5rem;}
+    .about-grid,.projects-grid,.skills-grid{grid-template-columns:1fr;}
+    .project-card.wide{grid-column:span 1;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Pratiksha Joshi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">AI & ML Engineer · Bangalore, India</div>
+  <h1 class="hero-title">
+    I build things<br>that <span class="typewriter" id="tw"></span>
+  </h1>
+  <p class="hero-sub">
+    Final-year student who fell down a tech rabbit hole and hasn't come back up. Currently building JobRover — a job-search intelligence platform powered by LLMs, RAG, and a lot of curiosity.
+  </p>
+  <div class="hero-chips">
+    <span class="chip">FastAPI</span>
+    <span class="chip">PostgreSQL</span>
+    <span class="chip">LangChain</span>
+    <span class="chip">RAG</span>
+    <span class="chip">Next.js</span>
+    <span class="chip">Docker</span>
+    <span class="chip">Groq LLM</span>
+  </div>
+  <div class="hero-cta">
+    <a class="btn-primary" href="#projects">See my work</a>
+    <a class="btn-secondary" href="#contact">Get in touch</a>
+  </div>
+</div>
+
+<div class="divider">
+  <svg viewBox="0 0 900 20" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 10 Q225 2 450 10 Q675 18 900 10" stroke="#8BA888" stroke-width="1.5" fill="none"/>
+  </svg>
+</div>
+
+<section id="about">
+  <div class="section-label">About me</div>
+  <h2 class="section-title">The story so far</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>final-year AI & ML engineering student</strong> at Don Bosco Institute of Technology, Bangalore. I basically found tech interesting and kept pulling the thread until I was building multi-service LLM platforms.</p>
+      <p>My path is a little unconventional — I had an <strong>IBM internship at 13</strong> doing image classification, then operations and customer-facing roles, then full-on backend + AI engineering. That mix makes me a more grounded builder.</p>
+      <p>Right now I'm deep in backend systems and AI infrastructure, actively looking for internships where I can <strong>actually contribute</strong>, not just watch.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Production services in JobRover ecosystem</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">ML models built end-to-end</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Isolated vector collections in RAG pipeline</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 900 20" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 10 Q225 18 450 10 Q675 2 900 10" stroke="#B8A9C9" stroke-width="1.5" fill="none"/>
+  </svg>
+</div>
+
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <h2 class="section-title">Things I've built</h2>
+  <div class="projects-grid">
+
+    <div class="project-card wide">
+      <span class="project-badge full">Flagship</span>
+      <div class="project-name">JobRover Ecosystem</div>
+      <div class="project-desc">A 3-service job-search intelligence platform built from scratch. P1 is an application tracker with drag-and-drop Kanban + JWT auth. P2 is a company intelligence engine and LLM-powered JD parser using Groq. P3 is a RAG engine over 4 isolated ChromaDB collections for semantic resume tailoring and cover letter generation. Integration gateway (P4) in progress.</div>
+      <div class="project-tags">
+        <span class="tag">FastAPI</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Next.js 15</span>
+        <span class="tag">ChromaDB</span>
+        <span class="tag">Groq LLM</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">Docker</span>
+        <span class="tag">JWT</span>
+      </div>
+      <a class="project-link" href="https://github.com/pratikshadbit14" target="_blank">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge ai">AI / RAG</span>
+      <div class="project-name">AI Document Search & RAG</div>
+      <div class="project-desc">Multi-format RAG pipeline (PDF, DOCX, CSV, JSON, TXT) with LangChain loaders, recursive text chunking, MiniLM embeddings in FAISS, and Groq LLM for contextual summarisation. Built in a single day to see if I could.</div>
+      <div class="project-tags">
+        <span class="tag">LangChain</span>
+        <span class="tag">FAISS</span>
+        <span class="tag">Sentence Transformers</span>
+        <span class="tag">Groq API</span>
+        <span class="tag">Python</span>
+      </div>
+      <a class="project-link" href="https://github.com/pratikshadbit14/traditionalRAG" target="_blank">View on GitHub →</a>
+    </div>
+
+    <div class="project-card">
+      <span class="project-badge">ML Models</span>
+      <div class="project-name">5+ ML Projects</div>
+      <div class="project-desc">Academic ML projects spanning spam detection, stock price prediction, wine quality classification, speech-to-text, and human activity recognition. Full pipeline — preprocessing, feature engineering, training, evaluation.</div>
+      <div class="project-tags">
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">IBM Watson</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider">
+  <svg viewBox="0 0 900 20" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 10 Q225 2 450 10 Q675 18 900 10" stroke="#D4847A" stroke-width="1.2" fill="none"/>
+  </svg>
+</div>
+
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <h2 class="section-title">What I work with</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">TypeScript</span>
+        <span class="skill-pill">C</span>
+        <span class="skill-pill">Java</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Backend</div>
+      <div class="skill-pills">
+        <span class="skill-pill">FastAPI</span>
+        <span class="skill-pill">SQLAlchemy</span>
+        <span class="skill-pill">PostgreSQL</span>
+        <span class="skill-pill">Docker</span>
+        <span class="skill-pill">REST APIs</span>
+        <span class="skill-pill">JWT Auth</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">AI / ML</div>
+      <div class="skill-pills">
+        <span class="skill-pill">LangChain</span>
+        <span class="skill-pill">RAG</span>
+        <span class="skill-pill">ChromaDB</span>
+        <span class="skill-pill">FAISS</span>
+        <span class="skill-pill">Groq LLM</span>
+        <span class="skill-pill">Scikit-learn</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Frontend</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Next.js 15</span>
+        <span class="skill-pill">Tailwind CSS</span>
+        <span class="skill-pill">TanStack Query</span>
+        <span class="skill-pill">React</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Tools</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Git & GitHub</span>
+        <span class="skill-pill">Claude Code</span>
+        <span class="skill-pill">Pandas</span>
+        <span class="skill-pill">NumPy</span>
+        <span class="skill-pill">Agile</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">CS Fundamentals</div>
+      <div class="skill-pills">
+        <span class="skill-pill">DSA</span>
+        <span class="skill-pill">OOP</span>
+        <span class="skill-pill">DBMS</span>
+        <span class="skill-pill">OS</span>
+        <span class="skill-pill">Networks</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box">
+    <div class="section-label">Contact</div>
+    <div class="contact-title">Let's build something together</div>
+    <p class="contact-sub">I'm actively looking for internships. If you're building something interesting and need someone who ships, reach out.</p>
+    <div class="contact-links">
+      <a class="contact-link email" href="mailto:pratikshadbit@gmail.com">✉ Email me</a>
+      <a class="contact-link ghost" href="https://linkedin.com/in/pratiksha2003joshi" target="_blank">LinkedIn</a>
+      <a class="contact-link ghost" href="https://github.com/pratikshadbit14" target="_blank">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>Built with curiosity · Pratiksha Joshi © 2026</footer>
+
+<script>
+const words = ["think.", "learn.", "parse JDs.", "build RAG.", "ship fast."];
+let wi = 0, ci = 0, deleting = false;
+const el = document.getElementById('tw');
+function type() {
+  const word = words[wi];
+  if (!deleting) {
+    el.textContent = word.slice(0, ++ci);
+    if (ci === word.length) { deleting = true; setTimeout(type, 1800); return; }
+  } else {
+    el.textContent = word.slice(0, --ci);
+    if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
+  }
+  setTimeout(type, deleting ? 60 : 100);
+}
+type();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.style.opacity=1; e.target.style.transform='translateY(0)'; }});
+}, {threshold: 0.1});
+document.querySelectorAll('.project-card, .skill-group, .stat-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
